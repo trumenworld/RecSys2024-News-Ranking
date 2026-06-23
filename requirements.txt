@@ -1,0 +1,10 @@
+fuxictr==2.2.3
+keras_preprocessing
+PyYAML
+pandas
+scikit-learn
+numpy<2
+h5py
+tqdm
+pyarrow
+polars<1.0.0

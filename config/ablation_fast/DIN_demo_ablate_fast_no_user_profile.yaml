@@ -1,0 +1,220 @@
+base_config: ./config/base_config/
+base_expid: DIN_default
+dataset_id: ebnerd_demo_x1_ablate_fast_no_user_profile
+dataset_config:
+  ebnerd_demo_x1_ablate_fast_no_user_profile:
+    data_root: ./data/
+    data_format: csv
+    train_data: ./data/Ebnerd_demo_x1/train.csv
+    valid_data: ./data/Ebnerd_demo_x1/valid.csv
+    test_data: null
+    min_categr_count: 1
+    data_block_size: 0
+    streaming: false
+    feature_cols:
+    - name: impression_id
+      active: true
+      dtype: int
+      type: meta
+      remap: false
+    - name: user_id
+      active: true
+      dtype: str
+      type: categorical
+    - name: article_id
+      active: true
+      dtype: str
+      type: categorical
+    - name: trigger_id
+      active: true
+      dtype: str
+      type: categorical
+    - name: device_type
+      active: false
+      dtype: str
+      type: categorical
+    - name: is_sso_user
+      active: false
+      dtype: str
+      type: categorical
+    - name: gender
+      active: false
+      dtype: str
+      type: categorical
+    - name: postcode
+      active: false
+      dtype: str
+      type: categorical
+    - name: age
+      active: false
+      dtype: str
+      type: categorical
+    - name: is_subscriber
+      active: false
+      dtype: str
+      type: categorical
+    - name: premium
+      active: true
+      dtype: str
+      type: categorical
+    - name: article_type
+      active: true
+      dtype: str
+      type: categorical
+    - name: ner_clusters
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 5
+      padding: pre
+    - name: topics
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 5
+      padding: pre
+    - name: category
+      active: true
+      dtype: str
+      type: categorical
+    - name: subcategory
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 5
+      padding: pre
+    - name: sentiment_label
+      active: true
+      dtype: str
+      type: categorical
+    - name: subcat1
+      active: true
+      dtype: str
+      type: categorical
+    - name: hist_id
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 50
+      padding: pre
+      share_embedding: article_id
+    - name: hist_cat
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 50
+      padding: pre
+      share_embedding: category
+    - name: hist_subcat1
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 50
+      padding: pre
+      share_embedding: subcat1
+    - name: hist_sentiment
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 50
+      padding: pre
+      share_embedding: sentiment_label
+    - name: hist_type
+      active: true
+      dtype: str
+      type: sequence
+      splitter: ^
+      max_len: 50
+      padding: pre
+      share_embedding: article_type
+    - name: publish_days
+      active: true
+      dtype: str
+      type: categorical
+    - name: publish_hours
+      active: true
+      dtype: str
+      type: categorical
+    - name: impression_hour
+      active: true
+      dtype: str
+      type: categorical
+    - name: impression_weekday
+      active: true
+      dtype: str
+      type: categorical
+    - name: pulish_3day
+      active: true
+      dtype: str
+      type: categorical
+    - name: pulish_7day
+      active: true
+      dtype: str
+      type: categorical
+    label_col:
+      name: click
+      dtype: float
+tuner_space:
+  model_root: ./checkpoints/
+  num_workers: 0
+  feature_specs:
+  - - name: hist_id
+      feature_encoder: null
+    - name: hist_cat
+      feature_encoder: null
+    - name: hist_subcat1
+      feature_encoder: null
+    - name: hist_sentiment
+      feature_encoder: null
+    - name: hist_type
+      feature_encoder: null
+  embedding_dim: 32
+  dnn_hidden_units:
+  - - 256
+    - 128
+    - 64
+  attention_hidden_units:
+  - - 128
+    - 64
+  attention_hidden_activations: ReLU
+  dnn_activations: ReLU
+  attention_output_activation: null
+  din_sequence_field:
+  - - !!python/tuple
+      - hist_id
+      - hist_cat
+      - hist_subcat1
+      - hist_sentiment
+      - hist_type
+  din_target_field:
+  - - !!python/tuple
+      - article_id
+      - category
+      - subcat1
+      - sentiment_label
+      - article_type
+  din_use_softmax: false
+  embedding_regularizer: 1.0e-05
+  attention_dropout: 0.1
+  net_dropout: 0.1
+  batch_norm: false
+  learning_rate: 0.001
+  batch_size: 1024
+  epochs: 2
+  seed: 20242025
+  group_id: impression_id
+  metrics:
+  - - logloss
+    - AUC
+    - avgAUC
+    - MRR
+    - NDCG(k=5)
+    - NDCG(k=10)
+  monitor: avgAUC

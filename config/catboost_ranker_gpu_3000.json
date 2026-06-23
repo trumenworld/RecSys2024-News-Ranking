@@ -1,0 +1,13 @@
+{
+  "iterations": 3000,
+  "learning_rate": 0.03,
+  "depth": 6,
+  "loss_function": "YetiRank",
+  "eval_metric": "NDCG:top=10",
+  "random_seed": 2024,
+  "task_type": "GPU",
+  "devices": "0",
+  "allow_writing_files": false,
+  "od_type": "Iter",
+  "od_wait": 200
+}
